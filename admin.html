@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Salma's Journey - لوحة الإدارة</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Poppins', sans-serif;
+        }
+
+
+        /* =========================
+           VARIABLES
+        ========================= */
+
+        :root {
+
+            --bg: #0b0f19;
+
+            --card: rgba(18, 24, 38, 0.85);
+
+            --text: #ffffff;
+
+            --sub: #94a3b8;
+
+            --border: rgba(255, 255, 255, 0.08);
+
+            --pink: #ec4899;
+
+            --purple: #8b5cf6;
+
+            --green: #22c55e;
+
+        }
+
+
+        /* =========================
+           BODY
+        ========================= */
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+
+                radial-gradient(
+                    circle at top right,
+                    rgba(236, 72, 153, 0.10),
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at bottom left,
+                    rgba(139, 92, 246, 0.10),
+                    transparent 35%
+                ),
+
+                var(--bg);
+
+            color: var(--text);
+
+            padding: 25px;
+
+        }
+
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        /* =========================
+           BRAND
+        ========================= */
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .brand-icon {
+
+            width: 52px;
+
+            height: 52px;
+
+            border-radius: 16px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    var(--pink),
+                    var(--purple)
+                );
+
+            font-size: 1.3rem;
+
+            box-shadow:
+                0 8px 25px
+                rgba(236, 72, 153, 0.20);
+
+        }
+
+
+        .brand h1 {
+
+            font-size: 1.25rem;
+
+            font-weight: 800;
+
+        }
+
+
+        .brand-name {
+
+            color: var(--pink);
+
+            font-family: 'Poppins', sans-serif;
+
+            font-size: 0.75rem;
+
+            margin-top: 2px;
+
+        }
+
+
+        .brand p {
+
+            color: var(--sub);
+
+            font-size: 0.72rem;
+
+        }
+
+
+        /* =========================
+           NOTIFICATION
+        ========================= */
+
+        .notification-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .notification-btn {
+
+            width: 50px;
+
+            height: 50px;
+
+            border-radius: 50%;
+
+            border: 1px solid var(--border);
+
+            background: var(--card);
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 1.1rem;
+
+            position: relative;
+
+            transition: 0.2s;
+
+        }
+
+
+        .notification-btn:hover {
+
+            transform: scale(1.06);
+
+        }
+
+
+        .notification-count {
+
+            position: absolute;
+
+            top: -4px;
+
+            right: -3px;
+
+            min-width: 21px;
+
+            height: 21px;
+
+            padding: 0 5px;
+
+            border-radius: 20px;
+
+            background: var(--pink);
+
+            color: white;
+
+            font-size: 0.68rem;
+
+            font-weight: 800;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border: 2px solid var(--bg);
+
+        }
+
+
+        /* =========================
+           NOTIFICATION PANEL
+        ========================= */
+
+        .notification-panel {
+
+            position: absolute;
+
+            top: 62px;
+
+            left: 0;
+
+            width: 330px;
+
+            background:
+                rgba(18, 24, 38, 0.98);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 20px 50px
+                rgba(0, 0, 0, 0.45);
+
+            padding: 15px;
+
+            display: none;
+
+            z-index: 1000;
+
+        }
+
+
+        .notification-panel.show {
+
+            display: block;
+
+            animation:
+                notificationPanelIn
+                0.25s ease;
+
+        }
+
+
+        .notification-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .notification-header h3 {
+
+            font-size: 0.95rem;
+
+        }
+
+
+        .clear-btn {
+
+            border: none;
+
+            background: transparent;
+
+            color: var(--pink);
+
+            cursor: pointer;
+
+            font-size: 0.72rem;
+
+        }
+
+
+        .notification-list {
+
+            max-height: 330px;
+
+            overflow-y: auto;
+
+        }
+
+
+        .empty-notification {
+
+            text-align: center;
+
+            padding: 25px 10px;
+
+            color: var(--sub);
+
+            font-size: 0.8rem;
+
+        }
+
+
+        .notification-item {
+
+            padding: 12px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            margin-bottom: 8px;
+
+            border:
+                1px solid rgba(255,255,255,0.05);
+
+        }
+
+
+        .notification-item strong {
+
+            display: block;
+
+            font-size: 0.85rem;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .notification-item span {
+
+            display: block;
+
+            color: var(--sub);
+
+            font-size: 0.7rem;
+
+            word-break: break-word;
+
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .container {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+        }
+
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .stat-card {
+
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 20px;
+
+            padding: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            backdrop-filter: blur(12px);
+
+        }
+
+
+        .stat-icon {
+
+            width: 52px;
+
+            height: 52px;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(236,72,153,0.12);
+
+            color: var(--pink);
+
+            font-size: 1.2rem;
+
+        }
+
+
+        .stat-card:nth-child(2)
+        .stat-icon {
+
+            background:
+                rgba(139,92,246,0.12);
+
+            color: var(--purple);
+
+        }
+
+
+        .stat-card:nth-child(3)
+        .stat-icon {
+
+            background:
+                rgba(34,197,94,0.12);
+
+            color: var(--green);
+
+        }
+
+
+        .stat-number {
+
+            font-size: 1.5rem;
+
+            font-weight: 800;
+
+        }
+
+
+        .stat-label {
+
+            color: var(--sub);
+
+            font-size: 0.75rem;
+
+        }
+
+
+        /* =========================
+           USERS CARD
+        ========================= */
+
+        .users-card {
+
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+        }
+
+
+        .users-header {
+
+            padding: 20px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+        }
+
+
+        .users-header h2 {
+
+            font-size: 1.05rem;
+
+        }
+
+
+        .refresh-btn {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                rgba(255,255,255,0.04);
+
+            color: white;
+
+            border-radius: 10px;
+
+            padding: 8px 13px;
+
+            cursor: pointer;
+
+            font-size: 0.75rem;
+
+        }
+
+
+        .refresh-btn:hover {
+
+            background:
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+
+            overflow-x: auto;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 650px;
+
+        }
+
+
+        th {
+
+            color: var(--sub);
+
+            font-size: 0.75rem;
+
+            font-weight: 600;
+
+            text-align: right;
+
+            padding: 15px;
+
+            background:
+                rgba(255,255,255,0.025);
+
+        }
+
+
+        td {
+
+            padding: 15px;
+
+            border-top:
+                1px solid var(--border);
+
+            font-size: 0.8rem;
+
+        }
+
+
+        tr:hover td {
+
+            background:
+                rgba(255,255,255,0.025);
+
+        }
+
+
+        .user-name {
+
+            font-weight: 700;
+
+        }
+
+
+        .user-email {
+
+            color: var(--sub);
+
+            direction: ltr;
+
+            text-align: right;
+
+        }
+
+
+        .role {
+
+            display: inline-block;
+
+            padding: 4px 9px;
+
+            border-radius: 20px;
+
+            font-size: 0.65rem;
+
+            background:
+                rgba(34,197,94,0.12);
+
+            color: #4ade80;
+
+        }
+
+
+        .role.admin {
+
+            background:
+                rgba(236,72,153,0.12);
+
+            color: #f472b6;
+
+        }
+
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .no-users {
+
+            text-align: center;
+
+            padding: 45px 20px;
+
+            color: var(--sub);
+
+        }
+
+
+        .no-users i {
+
+            font-size: 2rem;
+
+            margin-bottom: 10px;
+
+            opacity: 0.5;
+
+        }
+
+
+        /* =========================
+           LOADING
+        ========================= */
+
+        .loading {
+
+            text-align: center;
+
+            padding: 40px;
+
+            color: var(--sub);
+
+        }
+
+
+        .loading i {
+
+            margin-left: 8px;
+
+        }
+
+
+        /* =========================
+           TOAST
+        ========================= */
+
+        .toast {
+
+            position: fixed;
+
+            top: 25px;
+
+            left: 25px;
+
+            width: 320px;
+
+            padding: 17px;
+
+            background:
+                rgba(18,24,38,0.97);
+
+            border:
+                1px solid
+                rgba(236,72,153,0.35);
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 20px 45px
+                rgba(0,0,0,0.4);
+
+            z-index: 9999;
+
+            transform:
+                translateY(-120px);
+
+            opacity: 0;
+
+            transition:
+                0.35s ease;
+
+        }
+
+
+        .toast.show {
+
+            transform:
+                translateY(0);
+
+            opacity: 1;
+
+        }
+
+
+        .toast-title {
+
+            font-weight: 800;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .toast-user {
+
+            font-size: 0.82rem;
+
+        }
+
+
+        .toast-email {
+
+            color: var(--sub);
+
+            font-size: 0.7rem;
+
+            direction: ltr;
+
+            text-align: right;
+
+            margin-top: 3px;
+
+        }
+
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        @keyframes notificationPanelIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(-8px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            body {
+
+                padding: 15px;
+
+            }
+
+
+            .stats {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .notification-panel {
+
+                position: fixed;
+
+                top: 80px;
+
+                left: 15px;
+
+                right: 15px;
+
+                width: auto;
+
+            }
+
+
+            .toast {
+
+                left: 15px;
+
+                right: 15px;
+
+                width: auto;
+
+            }
+
+        }
+        .developer-footer {
+
+                font-size: 0.75rem;
+                font-family: 'Poppins', sans-serif;
+                color: var(--pink);
+                font-size: 0.75rem;
+                text-align: center;
+                margin-top: 2px;
+
+
+            }
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header class="topbar">
+
+
+        <div class="brand">
+
+
+            <div class="brand-icon">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+            </div>
+
+
+            <div>
+
+                <h1>
+                    لوحة الإدارة
+                </h1>
+
+                <div class="brand-name">
+                    Eng. Salma Ashraf Ghorieb
+                </div>
+
+                <p>
+                    Salma's Journey
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================
+             NOTIFICATIONS
+        ========================= -->
+
+        <div class="notification-wrapper">
+
+
+            <button
+                class="notification-btn"
+                id="notification-btn"
+                type="button"
+                aria-label="الإشعارات">
+
+                <i class="fa-regular fa-bell"></i>
+
+
+                <span
+                    class="notification-count"
+                    id="notification-count">
+
+                    0
+
+                </span>
+
+
+            </button>
+
+
+            <div
+                class="notification-panel"
+                id="notification-panel">
+
+
+                <div class="notification-header">
+
+
+                    <h3>
+                        الإشعارات
+                    </h3>
+
+
+                    <button
+                        class="clear-btn"
+                        id="clear-notifications"
+                        type="button">
+
+                        مسح الكل
+
+                    </button>
+
+
+                </div>
+
+
+                <div
+                    class="notification-list"
+                    id="notification-list">
+
+
+                    <div
+                        class="empty-notification">
+
+                        لا توجد إشعارات جديدة
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <main class="container">
+
+
+        <!-- =========================
+             STATISTICS
+        ========================= -->
+
+        <section class="stats">
+
+
+            <!-- TOTAL -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        class="stat-number"
+                        id="total-users">
+
+                        0
+
+                    </div>
+
+
+                    <div class="stat-label">
+
+                        إجمالي المستخدمين
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- STUDENTS -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-user-graduate"></i>
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        class="stat-number"
+                        id="students-count">
+
+                        0
+
+                    </div>
+
+
+                    <div class="stat-label">
+
+                        الطلاب
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ADMINS -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+
+                <div>
+
+                    <div
+                        class="stat-number"
+                        id="admins-count">
+
+                        0
+
+                    </div>
+
+
+                    <div class="stat-label">
+
+                        المسؤولون
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             USERS
+        ========================= -->
+
+        <section class="users-card">
+
+
+            <div class="users-header">
+
+
+                <h2>
+
+                    <i
+                        class="fa-solid fa-users"
+                        style="margin-left:7px;">
+                    </i>
+
+                    المستخدمون المسجلون
+
+                </h2>
+
+
+                <button
+                    class="refresh-btn"
+                    id="refresh-btn"
+                    type="button">
+
+                    <i class="fa-solid fa-rotate"></i>
+
+                    تحديث
+
+                </button>
+
+
+            </div>
+
+
+            <div
+                class="table-wrapper"
+                id="users-container">
+
+
+                <div class="loading">
+
+                    <i
+                        class="fa-solid fa-spinner fa-spin">
+                    </i>
+
+                    جاري تحميل المستخدمين...
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         TOAST NOTIFICATION
+    ========================= -->
+
+    <div
+        class="toast"
+        id="toast">
+
+
+        <div class="toast-title">
+
+            🔔 انضم مستخدم جديد
+
+        </div>
+
+
+        <div
+            class="toast-user"
+            id="toast-user">
+
+        </div>
+
+
+        <div
+            class="toast-email"
+            id="toast-email">
+
+        </div>
+
+
+    </div>
+
+ <div class="developer-footer">
+
+        Developed by
+
+        <span>
+            Eng. Salma Ashraf Ghorieb
+        </span>
+
+    </div>
+
+    <!-- =========================
+         FIREBASE SCRIPT
+    ========================= -->
+
+    <script type="module">
+
+
+        // =========================
+        // FIREBASE
+        // =========================
+
+        import {
+            auth,
+            db
+        } from "./firebase.js";
+
+
+        import {
+            onAuthStateChanged
+        } from
+        "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+
+        import {
+            collection,
+            getDocs,
+            doc,
+            getDoc,
+            onSnapshot
+        } from
+        "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+
+        // =========================
+        // ELEMENTS
+        // =========================
+
+        const usersContainer =
+            document.getElementById(
+                "users-container"
+            );
+
+
+        const totalUsers =
+            document.getElementById(
+                "total-users"
+            );
+
+
+        const studentsCount =
+            document.getElementById(
+                "students-count"
+            );
+
+
+        const adminsCount =
+            document.getElementById(
+                "admins-count"
+            );
+
+
+        const refreshButton =
+            document.getElementById(
+                "refresh-btn"
+            );
+
+
+        const notificationButton =
+            document.getElementById(
+                "notification-btn"
+            );
+
+
+        const notificationPanel =
+            document.getElementById(
+                "notification-panel"
+            );
+
+
+        const notificationList =
+            document.getElementById(
+                "notification-list"
+            );
+
+
+        const notificationCount =
+            document.getElementById(
+                "notification-count"
+            );
+
+
+        const clearNotifications =
+            document.getElementById(
+                "clear-notifications"
+            );
+
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+
+        const toastUser =
+            document.getElementById(
+                "toast-user"
+            );
+
+
+        const toastEmail =
+            document.getElementById(
+                "toast-email"
+            );
+
+
+
+        // =========================
+        // AUTH CHECK
+        // =========================
+
+        onAuthStateChanged(
+            auth,
+            async (user) => {
+
+
+                if (!user) {
+
+                    alert(
+                        "يجب تسجيل الدخول أولاً."
+                    );
+
+                    window.location.href =
+                        "home.html";
+
+                    return;
+
+                }
+
+
+                try {
+
+
+                    const userDoc =
+                        await getDoc(
+                            doc(
+                                db,
+                                "users",
+                                user.uid
+                            )
+                        );
+
+
+                    if (
+                        !userDoc.exists()
+                    ) {
+
+                        alert(
+                            "بيانات حسابك غير موجودة."
+                        );
+
+                        window.location.href =
+                            "home.html";
+
+                        return;
+
+                    }
+
+
+                    const userData =
+                        userDoc.data();
+
+
+                    // التأكد أن الحساب Admin
+
+                    if (
+                        userData.role !==
+                        "admin"
+                    ) {
+
+                        alert(
+                            "ليس لديك صلاحية دخول لوحة الإدارة."
+                        );
+
+                        window.location.href =
+                            "dashboard.html";
+
+                        return;
+
+                    }
+
+
+                    // السماح بالدخول
+
+                    loadUsers();
+
+                    watchNewUsers();
+
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "Admin verification error:",
+                        error
+                    );
+
+                    alert(
+                        "حدث خطأ أثناء التحقق من صلاحيات الحساب."
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        // =========================
+        // LOAD USERS
+        // =========================
+
+        async function loadUsers() {
+
+
+            usersContainer.innerHTML = `
+
+                <div class="loading">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    جاري تحميل المستخدمين...
+
+                </div>
+
+            `;
+
+
+            try {
+
+
+                const snapshot =
+                    await getDocs(
+                        collection(
+                            db,
+                            "users"
+                        )
+                    );
+
+
+                const users = [];
+
+
+                snapshot.forEach(
+                    (userDoc) => {
+
+                        users.push({
+
+                            id:
+                                userDoc.id,
+
+                            ...userDoc.data()
+
+                        });
+
+                    }
+                );
+
+
+                // =========================
+                // STATISTICS
+                // =========================
+
+                totalUsers.textContent =
+                    users.length;
+
+
+                studentsCount.textContent =
+                    users.filter(
+                        user =>
+                            user.role ===
+                            "student"
+                    ).length;
+
+
+                adminsCount.textContent =
+                    users.filter(
+                        user =>
+                            user.role ===
+                            "admin"
+                    ).length;
+
+
+
+                // =========================
+                // NO USERS
+                // =========================
+
+                if (
+                    users.length ===
+                    0
+                ) {
+
+
+                    usersContainer.innerHTML = `
+
+                        <div class="no-users">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            <div>
+                                لا يوجد مستخدمون حتى الآن
+                            </div>
+
+                        </div>
+
+                    `;
+
+                    return;
+
+                }
+
+
+
+                // =========================
+                // TABLE
+                // =========================
+
+                let html = `
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    الاسم
+                                </th>
+
+                                <th>
+                                    البريد الإلكتروني
+                                </th>
+
+                                <th>
+                                    الدور
+                                </th>
+
+                                <th>
+                                    UID
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                `;
+
+
+                users.forEach(
+                    user => {
+
+
+                        const roleClass =
+                            user.role ===
+                            "admin"
+                                ? "admin"
+                                : "";
+
+
+                        const roleText =
+                            user.role ===
+                            "admin"
+                                ? "مسؤول"
+                                : "طالب";
+
+
+                        html += `
+
+                            <tr>
+
+
+                                <td>
+
+                                    <div
+                                        class="user-name">
+
+                                        ${escapeHTML(
+                                            user.name ||
+                                            "بدون اسم"
+                                        )}
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    <div
+                                        class="user-email">
+
+                                        ${escapeHTML(
+                                            user.email ||
+                                            "بدون بريد"
+                                        )}
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span
+                                        class="role ${roleClass}">
+
+                                        ${roleText}
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span
+                                        style="
+                                            color:var(--sub);
+                                            font-size:0.65rem;
+                                            direction:ltr;
+                                            display:block;
+                                        ">
+
+                                        ${escapeHTML(
+                                            user.id
+                                        )}
+
+                                    </span>
+
+                                </td>
+
+
+                            </tr>
+
+                        `;
+
+                    }
+                );
+
+
+                html += `
+
+                        </tbody>
+
+                    </table>
+
+                `;
+
+
+                usersContainer.innerHTML =
+                    html;
+
+
+            }
+
+            catch (error) {
+
+
+                console.error(
+                    "Load users error:",
+                    error
+                );
+
+
+                usersContainer.innerHTML = `
+
+                    <div class="no-users">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        <div>
+                            حدث خطأ أثناء تحميل المستخدمين
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+
+        // =========================
+        // WATCH NEW USERS
+        // =========================
+
+        let firstSnapshot =
+            true;
+
+
+        let knownUsers =
+            new Set();
+
+
+        function watchNewUsers() {
+
+
+            const usersRef =
+                collection(
+                    db,
+                    "users"
+                );
+
+
+            onSnapshot(
+                usersRef,
+
+                (snapshot) => {
+
+
+                    // أول تحميل
+
+                    if (
+                        firstSnapshot
+                    ) {
+
+
+                        snapshot.forEach(
+                            userDoc => {
+
+                                knownUsers.add(
+                                    userDoc.id
+                                );
+
+                            }
+                        );
+
+
+                        firstSnapshot =
+                            false;
+
+
+                        return;
+
+                    }
+
+
+
+                    // التغييرات
+
+                    snapshot.docChanges()
+                    .forEach(
+                        change => {
+
+
+                            if (
+                                change.type ===
+                                "added"
+                            ) {
+
+
+                                const userId =
+                                    change.doc.id;
+
+
+                                if (
+                                    !knownUsers.has(
+                                        userId
+                                    )
+                                ) {
+
+
+                                    knownUsers.add(
+                                        userId
+                                    );
+
+
+                                    const data =
+                                        change.doc.data();
+
+
+                                    const name =
+                                        data.name ||
+                                        "مستخدم جديد";
+
+
+                                    const email =
+                                        data.email ||
+                                        "";
+
+
+                                    // إضافة إشعار
+
+                                    addNotification(
+                                        name,
+                                        email
+                                    );
+
+
+                                    // إشعار منبثق
+
+                                    showToast(
+                                        name,
+                                        email
+                                    );
+
+
+                                    // تحديث الجدول
+
+                                    loadUsers();
+
+                                }
+
+                            }
+
+                        }
+                    );
+
+                },
+
+
+                error => {
+
+                    console.error(
+                        "Notification error:",
+                        error
+                    );
+
+                }
+
+            );
+
+        }
+
+
+
+        // =========================
+        // ADD NOTIFICATION
+        // =========================
+
+        function addNotification(
+            name,
+            email
+        ) {
+
+
+            const empty =
+                notificationList
+                .querySelector(
+                    ".empty-notification"
+                );
+
+
+            if (empty) {
+
+                notificationList.innerHTML =
+                    "";
+
+            }
+
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "notification-item";
+
+
+            item.innerHTML = `
+
+                <strong>
+                    🔔 انضم مستخدم جديد
+                </strong>
+
+                <span>
+                    ${escapeHTML(name)}
+                </span>
+
+                <span>
+                    ${escapeHTML(email)}
+                </span>
+
+            `;
+
+
+            notificationList.prepend(
+                item
+            );
+
+
+            updateNotificationCount();
+
+        }
+
+
+
+        // =========================
+        // NOTIFICATION COUNT
+        // =========================
+
+        function updateNotificationCount() {
+
+
+            const count =
+                notificationList
+                .querySelectorAll(
+                    ".notification-item"
+                ).length;
+
+
+            if (count > 0) {
+
+
+                notificationCount.textContent =
+                    count;
+
+
+                notificationCount.style.display =
+                    "flex";
+
+
+            } else {
+
+
+                notificationCount.style.display =
+                    "none";
+
+            }
+
+        }
+
+
+
+        // =========================
+        // TOAST
+        // =========================
+
+        function showToast(
+            name,
+            email
+        ) {
+
+
+            toastUser.textContent =
+                name;
+
+
+            toastEmail.textContent =
+                email;
+
+
+            toast.classList.add(
+                "show"
+            );
+
+
+            setTimeout(
+                () => {
+
+                    toast.classList.remove(
+                        "show"
+                    );
+
+                },
+                5000
+            );
+
+        }
+
+
+
+        // =========================
+        // OPEN NOTIFICATIONS
+        // =========================
+
+        notificationButton
+            .addEventListener(
+                "click",
+                () => {
+
+
+                    notificationPanel
+                        .classList.toggle(
+                            "show"
+                        );
+
+                }
+            );
+
+
+
+        // =========================
+        // CLEAR NOTIFICATIONS
+        // =========================
+
+        clearNotifications
+            .addEventListener(
+                "click",
+                () => {
+
+
+                    notificationList.innerHTML = `
+
+                        <div
+                            class="empty-notification">
+
+                            لا توجد إشعارات جديدة
+
+                        </div>
+
+                    `;
+
+
+                    updateNotificationCount();
+
+                }
+            );
+
+
+
+        // =========================
+        // REFRESH
+        // =========================
+
+        refreshButton
+            .addEventListener(
+                "click",
+                () => {
+
+                    loadUsers();
+
+                }
+            );
+
+
+
+        // =========================
+        // ESCAPE HTML
+        // =========================
+
+        function escapeHTML(
+            value
+        ) {
+
+            return String(value)
+
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
